@@ -23,14 +23,14 @@ export function Step3Workspace({ caseTitle, mode }: Step3WorkspaceProps) {
               CONFIGURACIÓN EN 1 CLIC
             </div>
             <h2 className="text-lg font-semibold text-[#EDE9E8]">
-              Crea toda tu estructura .agents/ pegando un solo prompt en Antigravity
+              Crea tu estructura .agents/ y la carpeta data/ pegando un solo prompt en Antigravity
             </h2>
             <p className="text-xs sm:text-sm text-[#CFCADA] leading-relaxed">
               Crea una carpeta vacía local, ábrela en Antigravity con{' '}
               <code className="px-1.5 py-0.5 rounded bg-[#B794F4]/[0.06] text-[#8EDFEB] text-xs">
                 File → Open Folder
               </code>{' '}
-              y pega este prompt para generar la estructura .agents/ y las plantillas automáticamente.
+              y pega este prompt para generar la estructura .agents/, la carpeta data/ para tus insumos sintéticos y las plantillas automáticamente.
             </p>
           </div>
 

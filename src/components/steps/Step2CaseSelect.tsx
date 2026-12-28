@@ -225,6 +225,11 @@ export function Step2CaseSelect({
                 placeholder="Ej.: Ticket ficticio INC-904 · Servicio de despacho · Comercial Sur · Error 502 en endpoint /v1/envios..."
                 className="w-full rounded-xl border border-[rgba(183,148,244,0.18)] bg-[#110F1D] px-3.5 py-2.5 text-sm text-[#EDE9E8] placeholder:text-[#8E89A3] focus:outline-none focus:border-[#B794F4] font-mono text-xs"
               />
+              <p className="mt-1.5 text-[11px] leading-relaxed text-[#B5B0C4]">
+                Si tu muestra sintética es más grande (CSV, JSON, minuta o contrato), guárdala directo en la carpeta{' '}
+                <code className="font-mono text-[#8EDFEB]">data/</code> que se crea en el Paso 3 y referénciala en tu Skill o con{' '}
+                <code className="font-mono text-[#8EDFEB]">@data/...</code>
+              </p>
             </div>
 
             <div>

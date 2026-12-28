@@ -60,13 +60,25 @@ ${falla}`
 export function buildScaffoldPrompt(caseTitle: string): string {
   const dodTemplate = KIT_FILES.find((f) => f.id === 'dod-plantilla')?.content ?? '';
   const skillTemplate = KIT_FILES.find((f) => f.id === 'skill-plantilla')?.content ?? '';
+  const dataPlaceholder = [
+    '# Insumo sintético de la mesa',
+    '',
+    'Esta carpeta data/ es el lugar para los insumos sintéticos del taller.',
+    '',
+    '- Guarda aquí cualquier muestra sintética de prueba: CSV, JSON, Markdown o texto.',
+    '- Usa solo datos ficticios: cero datos reales y cero datos personales (sin nombres reales, RUTs, correos ni secretos).',
+    '- Referencia estos archivos en tu Skill o en el chat con @data/... (por ejemplo, @data/insumo-sintetico.md).',
+    '',
+    'Puedes reemplazar este contenido por el insumo sintético de tu mesa o agregar otros archivos dentro de data/.',
+  ].join('\n');
 
   return `Necesito preparar mi espacio de trabajo local para el taller "Del prompt al artefacto" (Sesión 04).
 
 Crea dentro de esta carpeta raíz la siguiente estructura de directorios y archivos exactos:
 1. .agents/rules/dod-plantilla.md
 2. .agents/skills/mi-artefacto/SKILL.md
-3. bitacora-mesa.md (archivo vacío con el título "# Bitácora de mesa · ${caseTitle}" y las secciones: "## Antes · primera respuesta", "## Fallas detectadas", "## Después · primera corrida del artefacto" y "## Versión corregida y aprendizajes")
+3. data/insumo-sintetico.md (dentro de la carpeta dedicada data/, para los insumos sintéticos de la mesa)
+4. bitacora-mesa.md (archivo vacío con el título "# Bitácora de mesa · ${caseTitle}" y las secciones: "## Antes · primera respuesta", "## Fallas detectadas", "## Después · primera corrida del artefacto" y "## Versión corregida y aprendizajes")
 
 Usa exactamente este contenido para .agents/rules/dod-plantilla.md:
 \`\`\`\`markdown
@@ -76,6 +88,11 @@ ${dodTemplate}
 Usa exactamente este contenido para .agents/skills/mi-artefacto/SKILL.md:
 \`\`\`\`markdown
 ${skillTemplate}
+\`\`\`\`
+
+Usa exactamente este contenido para data/insumo-sintetico.md:
+\`\`\`\`markdown
+${dataPlaceholder}
 \`\`\`\`
 
 Al terminar, muéstrame el árbol de archivos creados para confirmar que todo quedó listo.`;
@@ -112,6 +129,7 @@ Quiero convertir una tarea repetitiva de mi equipo en un artefacto reutilizable 
 
 Caso activo: ${caseTitle}. Objetivo: ${caseObjective}
 ${sourceLine}
+Archivos de insumo sintético: viven en la carpeta data/ de esta carpeta de trabajo (por ejemplo, data/insumo-sintetico.md o cualquier archivo que la mesa haya dejado en data/). Si la Skill necesita leer un insumo, debe referenciarlo desde data/ (por ejemplo, @data/insumo-sintetico.md).
 
 Mi tarea: ${taskLine}
 Fallas que encontré en la primera respuesta de la IA:

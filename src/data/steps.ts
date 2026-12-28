@@ -30,7 +30,7 @@ export const STEPS: StepDefinition[] = [
     shortTitle: 'Espacio de trabajo',
     mobileTitle: 'Tu carpeta',
     title: 'Paso 3 · Prepara tu espacio de trabajo',
-    subtitle: 'Armen la estructura local .agents/ copiando un solo prompt creador en Antigravity o copiando los archivos uno a uno.',
+    subtitle: 'Armen la estructura local .agents/ y la carpeta data/ copiando un solo prompt creador en Antigravity o copiando los archivos uno a uno.',
     durationHint: '10 min',
     checklist: [
       { id: 's3-carpeta-abierta', label: 'Abrimos nuestra carpeta de trabajo en Antigravity (File → Open Folder).' },
