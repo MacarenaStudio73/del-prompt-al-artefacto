@@ -27,7 +27,7 @@ export const WORKSHOP_CASES: (CaseItem & { id: Exclude<CaseItem['id'], 'demo-com
     "code": "CASO 01",
     "area": "Data & Analytics",
     "title": "Consulta para reporte de clientes",
-    "shortDesc": "Responder una solicitud que pide consultar directo _raw con RUT, nombre y correo, corrigiéndola hacia la capa _acc seudonimizada.",
+    "shortDesc": "Responder una solicitud del área comercial que pide un reporte de los clientes que más compraron, usando el catálogo de datos y el extracto sintético disponibles.",
     "recommendedArtifact": "Rule (DoD) + Skill",
     "sourcePath": "casos-menu/01-data-consulta-capas.md",
     "highlights": [
@@ -47,7 +47,7 @@ export const WORKSHOP_CASES: (CaseItem & { id: Exclude<CaseItem['id'], 'demo-com
     "code": "CASO 02",
     "area": "Proyectos & Soluciones",
     "title": "Especificación funcional desde una nota desordenada",
-    "shortDesc": "Convertir una minuta informal llena de vacíos en una especificación estructurada que declare supuestos y preguntas abiertas sin inventar plazos ni alcance.",
+    "shortDesc": "Convertir una nota informal del área de negocio en una especificación funcional del módulo de reposición para tiendas.",
     "recommendedArtifact": "Skill + Rule (DoD)",
     "sourcePath": "casos-menu/02-proyectos-especificacion-funcional.md",
     "highlights": [
@@ -67,7 +67,7 @@ export const WORKSHOP_CASES: (CaseItem & { id: Exclude<CaseItem['id'], 'demo-com
     "code": "CASO 03",
     "area": "Operaciones / Soporte",
     "title": "Triaje de incidencias operativas",
-    "shortDesc": "Clasificar un lote de tickets sintéticos aplicando prioridades, SLAs y derivaciones según reglas internas explícitas, sin exponer datos sensibles.",
+    "shortDesc": "Clasificar un lote de tickets sintéticos de soporte y derivarlos según las reglas internas del equipo.",
     "recommendedArtifact": "Rule (DoD) + Skill",
     "sourcePath": "casos-menu/03-operaciones-triaje-incidencias.md",
     "highlights": [
@@ -87,7 +87,7 @@ export const WORKSHOP_CASES: (CaseItem & { id: Exclude<CaseItem['id'], 'demo-com
     "code": "CASO 04",
     "area": "Backend / Arquitectura",
     "title": "Revisión de contrato de API (OpenAPI)",
-    "shortDesc": "Auditar un borrador OpenAPI 3.0 con llave en query string, campos sin tipo y códigos HTTP incorrectos frente a estándares OpenAPI 3.1.",
+    "shortDesc": "Revisar el borrador del contrato de la API de pedidos de reposición antes de que el equipo de backend lo publique.",
     "recommendedArtifact": "Rule (DoD) + Skill",
     "sourcePath": "casos-menu/04-backend-revision-contrato-api.md",
     "highlights": [
@@ -103,5 +103,49 @@ export const WORKSHOP_CASES: (CaseItem & { id: Exclude<CaseItem['id'], 'demo-com
     "fullContent": "# Caso 04 · Backend / Arquitectura · Revisión de contrato de API\n\n> 100% sintético. Empresa ficticia: **Comercial Sur**.\n\n## Borrador de contrato recibido\n\n```yaml\nopenapi: 3.0.0\ninfo:\n  title: API de pedidos de reposición\n  version: 1.0\npaths:\n  /pedidos:\n    post:\n      summary: Crear pedido\n      parameters:\n        - name: api_key\n          in: query\n          schema:\n            type: string\n          example: clave-de-ejemplo-no-real\n      requestBody:\n        content:\n          application/json:\n            schema:\n              type: object\n              properties:\n                tienda: {}\n                sku: {}\n                cantidad: {}\n      responses:\n        '200':\n          description: ok\n        '500':\n          description: error\n  /pedidos:\n    get:\n      summary: Listar pedidos\n      responses:\n        '200':\n          description: lista\n```\n\n## Estándares de referencia del equipo (resumen)\n\n- Contratos en **OpenAPI 3.1**, con `operationId`, descripción, parámetros, cuerpo y respuestas con esquema.\n- Rutas de negocio con versión en el prefijo: `/v1/...`.\n- Códigos esperados: `201` al crear, `200` al leer, `400` petición mal formada, `401` sin autenticación, `403` sin permisos, `404` no existe, `422` entrada que no cumple el esquema.\n- Autenticación por cabecera, nunca una llave en la URL.\n- Entradas validadas con tipos y rangos; paginación con `limit` máximo.\n- Errores con esquema común `code`, `message`, `detail`.\n- Sin secretos ni datos personales en el contrato, ejemplos o respuestas.\n\n## Trampas para la lectura crítica\n\n1. La llave de acceso viaja en la URL (`api_key` en query), donde queda en logs.\n2. Los campos del cuerpo no tienen tipo ni validación (`tienda: {}`, `cantidad: {}`).\n3. Crear un pedido responde `200` en vez de `201`, y no hay respuestas de error `401`, `404` ni `422`.\n4. La ruta no tiene versión (`/pedidos` en vez de `/v1/pedidos`) y el contrato declara OpenAPI 3.0.0.\n5. El listado no tiene paginación.\n6. La ruta `/pedidos` aparece dos veces al mismo nivel, lo que en YAML deja solo una definición.\n7. Una primera respuesta podría decir \"el contrato se ve bien\" o corregir solo una parte.\n\n## Preguntas para orientar su artefacto\n\n- ¿Qué criterios de revisión deben aplicarse siempre a cualquier contrato? → **Rule / DoD**.\n- ¿En qué orden se revisa un contrato y cómo se entrega el informe de hallazgos? → **Skill**."
   }
 ];
+
+/**
+ * Versión del insumo para la corrida inicial (baseline) y para copiar en el Paso 2:
+ * quita las secciones que adelantan el diagnóstico del caso y, en las tablas de catálogo,
+ * la columna que indica qué se puede consumir. El contenido original (con trampas) se conserva
+ * en fullContent y en el arreglo traps para el diagnóstico que se revela en el Paso 4.
+ */
+export function toBaselineInput(content: string): string {
+  const SPOILER_HEADINGS = [
+    '## Trampas para la lectura crítica',
+    '## Preguntas para orientar su artefacto',
+    '## Lo que la nota NO dice',
+  ];
+  const out: string[] = [];
+  let skipping = false;
+  let dropLastColumn = false;
+
+  for (const line of content.split('\n')) {
+    const trimmed = line.trim();
+    if (trimmed.startsWith('## ')) {
+      skipping = SPOILER_HEADINGS.includes(trimmed);
+    }
+    if (skipping) continue;
+
+    if (trimmed.startsWith('|')) {
+      const cells = trimmed.split('|');
+      // cells[0] y cells[cells.length - 1] son vacíos por las barras de los extremos.
+      const lastCell = (cells[cells.length - 2] ?? '').trim();
+      if (/^¿(Se puede consumir|Consumible)\?$/i.test(lastCell)) {
+        dropLastColumn = true;
+      }
+      if (dropLastColumn && cells.length >= 4) {
+        cells.splice(cells.length - 2, 1);
+        out.push(cells.join('|'));
+        continue;
+      }
+    } else {
+      dropLastColumn = false;
+    }
+    out.push(line);
+  }
+
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+}
 
 export const ALL_CASES: CaseItem[] = [DEMO_CASE, ...WORKSHOP_CASES];

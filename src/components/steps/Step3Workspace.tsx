@@ -2,12 +2,14 @@ import { FolderPlus, Terminal } from 'lucide-react';
 import { buildScaffoldPrompt } from '../../data/prompts';
 import { CopyButton } from '../CopyButton';
 import { FileExplorer } from '../FileExplorer';
+import type { AppMode } from '../../data/types';
 
 interface Step3WorkspaceProps {
   caseTitle: string;
+  mode: AppMode;
 }
 
-export function Step3Workspace({ caseTitle }: Step3WorkspaceProps) {
+export function Step3Workspace({ caseTitle, mode }: Step3WorkspaceProps) {
   const scaffoldPrompt = buildScaffoldPrompt(caseTitle);
 
   return (
@@ -64,7 +66,7 @@ export function Step3Workspace({ caseTitle }: Step3WorkspaceProps) {
             </p>
           </div>
         </div>
-        <FileExplorer />
+        <FileExplorer mode={mode} />
       </div>
     </div>
   );

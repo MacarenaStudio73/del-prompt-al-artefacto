@@ -39,6 +39,9 @@ const DEFAULT_STATE: PersistedWorkshopState = {
     correccionAplicada: '',
     ajusteArtefacto: '',
   },
+  baselineHypothesis: '',
+  diagnosisRevealed: false,
+  diagnosisCaseId: '',
 };
 
 function modeFromUrl(): AppMode | null {
@@ -84,6 +87,11 @@ function loadInitialState(): PersistedWorkshopState {
       inspectionChecks: Array.isArray(parsed.inspectionChecks)
         ? parsed.inspectionChecks
         : [],
+      baselineHypothesis:
+        typeof parsed.baselineHypothesis === 'string' ? parsed.baselineHypothesis : '',
+      diagnosisRevealed: parsed.diagnosisRevealed === true,
+      diagnosisCaseId:
+        typeof parsed.diagnosisCaseId === 'string' ? parsed.diagnosisCaseId : '',
     };
   } catch {
     return { ...DEFAULT_STATE, mode: urlMode };
@@ -181,7 +189,40 @@ export default function App() {
   };
 
   const handleSelectCase = (id: Exclude<CaseId, 'demo-comercial-sur'>) => {
-    setState((prev) => ({ ...prev, selectedCaseId: id }));
+    setState((prev) =>
+      prev.selectedCaseId === id
+        ? prev
+        : {
+            ...prev,
+            selectedCaseId: id,
+            // La hipótesis y el diagnóstico pertenecen al caso anterior.
+            baselineHypothesis: '',
+            diagnosisRevealed: false,
+            diagnosisCaseId: '',
+          }
+    );
+  };
+
+  const handleChangeBaselineHypothesis = (baselineHypothesis: string) => {
+    setState((prev) => ({ ...prev, baselineHypothesis }));
+  };
+
+  const handleToggleBaselineDone = () => {
+    setState((prev) => {
+      const current = prev.checkedSteps[4] ?? [];
+      const nextList = current.includes('s4-baseline')
+        ? current.filter((id) => id !== 's4-baseline')
+        : [...current, 's4-baseline'];
+      return { ...prev, checkedSteps: { ...prev.checkedSteps, 4: nextList } };
+    });
+  };
+
+  const handleRevealDiagnosis = () => {
+    setState((prev) => ({
+      ...prev,
+      diagnosisRevealed: true,
+      diagnosisCaseId: prev.selectedCaseId,
+    }));
   };
 
   const handleChangeCustomCase = (customCase: CustomCaseInput) => {
@@ -263,10 +304,20 @@ export default function App() {
               />
             )}
             {currentStep.id === 3 && (
-              <Step3Workspace caseTitle={caseContext.title} />
+              <Step3Workspace caseTitle={caseContext.title} mode={state.mode} />
             )}
             {currentStep.id === 4 && (
               <Step4DesignArtifact
+                mode={state.mode}
+                selectedCaseId={state.selectedCaseId}
+                baselineHypothesis={state.baselineHypothesis}
+                onChangeBaselineHypothesis={handleChangeBaselineHypothesis}
+                baselineChecked={(state.checkedSteps[4] ?? []).includes('s4-baseline')}
+                onToggleBaselineDone={handleToggleBaselineDone}
+                diagnosisRevealed={
+                  state.diagnosisRevealed && state.diagnosisCaseId === state.selectedCaseId
+                }
+                onRevealDiagnosis={handleRevealDiagnosis}
                 caseTitle={caseContext.title}
                 taskLine={caseContext.taskLine}
                 inputBlock={caseContext.inputBlock}

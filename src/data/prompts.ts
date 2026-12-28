@@ -1,5 +1,5 @@
 import type { AppMode, ArtifactChoice, AuditLogEntry, CaseId, CustomCaseInput } from './types';
-import { DEMO_CASE, WORKSHOP_CASES } from './cases';
+import { DEMO_CASE, WORKSHOP_CASES, toBaselineInput } from './cases';
 import { KIT_FILES } from './kitFiles';
 
 export function resolveCaseContext(
@@ -50,7 +50,8 @@ ${falla}`
   return {
     title: `${found.code} · ${found.title}`,
     taskLine: found.title,
-    inputBlock: found.fullContent,
+    // Sin las secciones que adelantan el diagnóstico: la primera corrida debe poder fallar.
+    inputBlock: toBaselineInput(found.fullContent),
     objective: found.shortDesc,
     sourcePath: found.sourcePath,
   };

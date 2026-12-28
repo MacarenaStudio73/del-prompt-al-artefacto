@@ -1,7 +1,35 @@
-import { CheckCircle2, FileText, PenLine, ShieldAlert } from 'lucide-react';
+import { CheckCircle2, ListChecks, PenLine } from 'lucide-react';
+import { toBaselineInput } from '../../data/cases';
 import { DEMO_CASE, WORKSHOP_CASES } from '../../data/cases';
 import type { AppMode, CaseId, CustomCaseInput } from '../../data/types';
 import { CopyBlock } from '../CopyBlock';
+
+const FAILURE_PATTERNS: { patron: string; detalle: string }[] = [
+  {
+    patron: 'Datos crudos mezclados',
+    detalle: 'Consumir fuentes sin depurar o capas no habilitadas para el uso final.',
+  },
+  {
+    patron: 'Campos sin normalizar',
+    detalle: 'Columnas, tipos o criterios de negocio sin definir.',
+  },
+  {
+    patron: 'Duplicados',
+    detalle: 'Registros, tickets o definiciones repetidas que distorsionan el resultado.',
+  },
+  {
+    patron: 'Formatos inconsistentes',
+    detalle: 'Estructuras, códigos o respuestas que no cumplen el estándar acordado.',
+  },
+  {
+    patron: 'Claves no únicas o expuestas',
+    detalle: 'Identificadores repetidos, llaves en lugares inseguros o datos sensibles visibles.',
+  },
+  {
+    patron: 'Supuestos silenciosos',
+    detalle: 'Plazos, responsables o umbrales inventados sin preguntar.',
+  },
+];
 
 interface Step2CaseSelectProps {
   mode: AppMode;
@@ -222,29 +250,45 @@ export function Step2CaseSelect({
       ) : (
         activePreset && (
           <div className="space-y-4">
+            {/* Vocabulario genérico de fallas: no revela el diagnóstico del caso activo */}
             <div className="rounded-2xl border border-[rgba(142,223,235,0.12)] bg-[#181529] p-5">
-              <div className="flex items-center gap-2 mb-3">
-                <ShieldAlert className="w-4 h-4 text-[#25CDE0]" />
+              <div className="flex items-center gap-2 mb-1.5">
+                <ListChecks className="w-4 h-4 text-[#25CDE0]" />
                 <h3 className="text-sm font-semibold text-[#EDE9E8]">
-                  Trampas para la lectura crítica · {activePreset.code}
+                  Tabla de patrones frecuentes de falla (vocabulario base)
                 </h3>
               </div>
-              <ul className="space-y-2 text-xs text-[#CFCADA]">
-                {activePreset.traps.map((trap) => (
-                  <li key={trap} className="flex items-start gap-2">
-                    <FileText className="w-3.5 h-3.5 text-[#B794F4] shrink-0 mt-0.5" />
-                    <span>{trap}</span>
-                  </li>
-                ))}
-              </ul>
+              <p className="text-xs text-[#B5B0C4] mb-3 leading-relaxed">
+                Estos patrones son generales y sirven para cualquier caso. Úsenlos como vocabulario para leer la primera respuesta de la IA; el diagnóstico específico de su caso se revela en el Paso 4, después de correr el baseline y escribir su hipótesis.
+              </p>
+              <div className="overflow-x-auto rounded-xl border border-[rgba(142,223,235,0.10)]">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-[rgba(142,223,235,0.12)] text-[11px] uppercase tracking-wider text-[#B5B0C4] bg-[#110F1D]/40">
+                      <th className="py-2.5 px-3 font-semibold whitespace-nowrap">Patrón</th>
+                      <th className="py-2.5 px-3 font-semibold">Cómo se manifiesta</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[rgba(142,223,235,0.10)]">
+                    {FAILURE_PATTERNS.map((row) => (
+                      <tr key={row.patron}>
+                        <td className="py-2.5 px-3 font-semibold text-[#8EDFEB] align-top sm:whitespace-nowrap">
+                          {row.patron}
+                        </td>
+                        <td className="py-2.5 px-3 text-[#CFCADA] leading-relaxed">{row.detalle}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
 
             <CopyBlock
-              title={`Contenido completo · ${activePreset.sourcePath}`}
+              title={`Insumo del caso · ${activePreset.sourcePath}`}
               badge="100% sintético"
-              description="Este caso ya queda inyectado automáticamente en los prompts de los Pasos 4 y 5."
-              content={activePreset.fullContent}
-              buttonLabel="Copiar caso completo"
+              description="Este insumo ya queda inyectado automáticamente en los prompts de los Pasos 4 y 5. Se muestra tal como llega el pedido, sin análisis previo."
+              content={toBaselineInput(activePreset.fullContent)}
+              buttonLabel="Copiar insumo del caso"
               maxHeightClass="max-h-80"
             />
           </div>

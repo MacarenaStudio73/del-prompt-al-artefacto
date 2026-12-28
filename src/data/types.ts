@@ -64,4 +64,10 @@ export interface PersistedWorkshopState {
   checkedSteps: Record<number, string[]>;
   inspectionChecks: string[];
   auditLog: AuditLogEntry;
+  /** Hipótesis escrita por la mesa después de correr el Prompt 1 (Baseline). */
+  baselineHypothesis: string;
+  /** true cuando la mesa desbloqueó el diagnóstico oficial del caso en el Paso 4. */
+  diagnosisRevealed: boolean;
+  /** Caso para el que se desbloqueó el diagnóstico; si cambia el caso, vuelve a bloquearse. */
+  diagnosisCaseId: string;
 }

@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { ChevronDown, ChevronRight, FileCode2, Folder, FolderOpen } from 'lucide-react';
 import { KIT_FILES } from '../data/kitFiles';
+import { toBaselineInput } from '../data/cases';
+import type { AppMode } from '../data/types';
 import { CopyButton } from './CopyButton';
 
 const FOLDER_ORDER = [
@@ -12,7 +14,11 @@ const FOLDER_ORDER = [
   'ejemplo-resuelto/respaldo-resuelto',
 ];
 
-export function FileExplorer() {
+interface FileExplorerProps {
+  mode: AppMode;
+}
+
+export function FileExplorer({ mode }: FileExplorerProps) {
   const [selectedId, setSelectedId] = useState<string>('dod-plantilla');
   const [openFolders, setOpenFolders] = useState<Record<string, boolean>>({
     'raíz': true,
@@ -36,7 +42,13 @@ export function FileExplorer() {
     return map;
   }, []);
 
-  const selectedFile = KIT_FILES.find((f) => f.id === selectedId) ?? KIT_FILES[0];
+  const rawSelectedFile = KIT_FILES.find((f) => f.id === selectedId) ?? KIT_FILES[0];
+  // En el taller, los casos del menú se muestran sin las secciones que adelantan el diagnóstico.
+  // En el ejemplo resuelto se muestran completos.
+  const selectedFile =
+    mode === 'taller' && rawSelectedFile.folder === 'casos-menu'
+      ? { ...rawSelectedFile, content: toBaselineInput(rawSelectedFile.content) }
+      : rawSelectedFile;
   const lineCount = selectedFile.content.split('\n').length;
 
   const toggleFolder = (folder: string) => {
