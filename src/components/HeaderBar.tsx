@@ -4,7 +4,6 @@ import {
   Pause,
   Play,
   RotateCcw,
-  TerminalSquare,
   HelpCircle,
 } from 'lucide-react';
 import type { AppMode } from '../data/types';
@@ -15,7 +14,7 @@ interface HeaderBarProps {
   completedStepsCount: number;
   totalSteps: number;
   onResetWorkshop: () => void;
-  onOpenTutor: () => void;
+  onOpenFaq: () => void;
 }
 
 const TIMER_PRESETS = [
@@ -37,7 +36,7 @@ export function HeaderBar({
   completedStepsCount,
   totalSteps,
   onResetWorkshop,
-  onOpenTutor,
+  onOpenFaq,
 }: HeaderBarProps) {
   const [selectedPreset, setSelectedPreset] = useState<number>(600);
   const [secondsLeft, setSecondsLeft] = useState<number>(600);
@@ -72,32 +71,36 @@ export function HeaderBar({
   const isFinished = secondsLeft === 0;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#0B0F17]/92 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-[rgba(142,223,235,0.12)] bg-[#110F1D]/92 backdrop-blur-md">
+      <div className="h-[2px] w-full bg-gradient-to-r from-[#110F1D] via-[#48259E] to-[#8EDFEB]" aria-hidden="true" />
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         {/* Brand + Mode Switcher */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center shrink-0">
-              <TerminalSquare className="w-4 h-4 text-indigo-400" />
-            </div>
+            <img
+              src="./unlearni-wordmark-white.png"
+              alt=".unlearni"
+              className="h-6 sm:h-7 w-auto shrink-0"
+            />
+            <span className="hidden sm:block w-px h-7 bg-[rgba(142,223,235,0.18)] shrink-0" aria-hidden="true" />
             <div className="min-w-0">
-              <h1 className="text-sm sm:text-[15px] font-semibold text-slate-100 tracking-tight truncate">
+              <h1 className="text-sm sm:text-[15px] font-semibold text-[#EDE9E8] tracking-tight truncate">
                 Del prompt al artefacto
               </h1>
-              <p className="text-[11px] text-slate-400 truncate">
-                Sesión 04 · Taller Práctico · Unlearni
+              <p className="text-[11px] text-[#B5B0C4] truncate">
+                Sesión 04 · Taller Práctico
               </p>
             </div>
           </div>
 
-          {/* Mobile quick Tutor button */}
+          {/* Mobile quick FAQ button */}
           <button
             type="button"
-            onClick={onOpenTutor}
-            className="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-white/10 bg-[#161E2E] text-xs font-medium text-slate-200 hover:bg-[#1E293B] cursor-pointer"
+            onClick={onOpenFaq}
+            className="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[rgba(183,148,244,0.18)] bg-[#1E1B33] text-xs font-medium text-[#E2DEE6] hover:bg-[#272245] cursor-pointer"
           >
-            <HelpCircle className="w-3.5 h-3.5 text-sky-400" />
-            <span>Ayuda</span>
+            <HelpCircle className="w-3.5 h-3.5 text-[#25CDE0]" />
+            <span>FAQ</span>
           </button>
         </div>
 
@@ -106,21 +109,8 @@ export function HeaderBar({
           <div
             role="tablist"
             aria-label="Modo de trabajo"
-            className="inline-flex p-1 rounded-xl bg-[#111827] border border-white/[0.08] w-full sm:w-auto"
+            className="inline-flex p-1 rounded-xl bg-[#181529] border border-[rgba(142,223,235,0.12)] w-full sm:w-auto"
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'demo'}
-              onClick={() => onModeChange('demo')}
-              className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-                mode === 'demo'
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              Modo Demo (Comercial Sur)
-            </button>
             <button
               type="button"
               role="tab"
@@ -128,11 +118,24 @@ export function HeaderBar({
               onClick={() => onModeChange('taller')}
               className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 mode === 'taller'
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#00D1E3] text-[#110F1D] shadow-sm'
+                  : 'text-[#B5B0C4] hover:text-[#E2DEE6]'
               }`}
             >
-              Modo Taller (Tu mesa)
+              Tu mesa (Taller)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === 'demo'}
+              onClick={() => onModeChange('demo')}
+              className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                mode === 'demo'
+                  ? 'bg-[#00D1E3] text-[#110F1D] shadow-sm'
+                  : 'text-[#B5B0C4] hover:text-[#E2DEE6]'
+              }`}
+            >
+              Ejemplo resuelto (Comercial Sur)
             </button>
           </div>
         </div>
@@ -141,12 +144,12 @@ export function HeaderBar({
         <div className="flex flex-wrap items-center justify-between lg:justify-end gap-2.5">
           {/* Classroom Timer */}
           <div
-            className={`inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl border bg-[#111827] transition-colors ${
+            className={`inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl border bg-[#181529] transition-colors ${
               isFinished
                 ? 'border-rose-500/40'
                 : isLowTime
-                  ? 'border-amber-400/45'
-                  : 'border-white/[0.08]'
+                  ? 'border-[#F9BB28]/45'
+                  : 'border-[rgba(142,223,235,0.12)]'
             }`}
           >
             <Clock
@@ -154,8 +157,8 @@ export function HeaderBar({
                 isFinished
                   ? 'text-rose-400'
                   : isLowTime
-                    ? 'text-amber-400'
-                    : 'text-slate-400'
+                    ? 'text-[#F9BB28]'
+                    : 'text-[#B5B0C4]'
               }`}
             />
             <span
@@ -163,14 +166,14 @@ export function HeaderBar({
                 isFinished
                   ? 'text-rose-300'
                   : isLowTime
-                    ? 'text-amber-300'
-                    : 'text-slate-100'
+                    ? 'text-[#F9BB28]'
+                    : 'text-[#EDE9E8]'
               }`}
             >
               {formatTime(secondsLeft)}
             </span>
 
-            <div className="flex items-center gap-0.5 sm:gap-1 border-l border-white/[0.08] pl-1.5 sm:pl-2">
+            <div className="flex items-center gap-0.5 sm:gap-1 border-l border-[rgba(142,223,235,0.12)] pl-1.5 sm:pl-2">
               {TIMER_PRESETS.map((preset) => (
                 <button
                   key={preset.label}
@@ -178,8 +181,8 @@ export function HeaderBar({
                   onClick={() => handleSelectPreset(preset.seconds)}
                   className={`px-1.5 py-0.5 rounded text-[11px] font-mono transition-colors cursor-pointer ${
                     selectedPreset === preset.seconds
-                      ? 'bg-white/10 text-slate-100'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                      ? 'bg-[#B794F4]/15 text-[#EDE9E8]'
+                      : 'text-[#B5B0C4] hover:text-[#E2DEE6] hover:bg-[#B794F4]/5'
                   }`}
                 >
                   {preset.label}
@@ -187,12 +190,12 @@ export function HeaderBar({
               ))}
             </div>
 
-            <div className="flex items-center gap-1 border-l border-white/[0.08] pl-2">
+            <div className="flex items-center gap-1 border-l border-[rgba(142,223,235,0.12)] pl-2">
               <button
                 type="button"
                 onClick={() => setRunning((r) => !r)}
                 aria-label={running ? 'Pausar temporizador' : 'Iniciar temporizador'}
-                className="p-1 rounded-md bg-white/[0.06] hover:bg-white/10 text-slate-200 cursor-pointer transition-colors"
+                className="p-1 rounded-md bg-[#B794F4]/[0.06] hover:bg-[#B794F4]/10 text-[#E2DEE6] cursor-pointer transition-colors"
               >
                 {running ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
               </button>
@@ -200,7 +203,7 @@ export function HeaderBar({
                 type="button"
                 onClick={handleResetTimer}
                 aria-label="Reiniciar temporizador"
-                className="p-1 rounded-md hover:bg-white/10 text-slate-400 hover:text-slate-200 cursor-pointer transition-colors"
+                className="p-1 rounded-md hover:bg-[#B794F4]/10 text-[#B5B0C4] hover:text-[#E2DEE6] cursor-pointer transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
@@ -210,7 +213,7 @@ export function HeaderBar({
           {/* Progress pill */}
           {mode === 'taller' ? (
             <div className="inline-flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#111827] border border-white/[0.08] text-xs font-medium text-slate-200">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#181529] border border-[rgba(142,223,235,0.12)] text-xs font-medium text-[#E2DEE6]">
                 <span className="w-2 h-2 rounded-full bg-emerald-400" />
                 <span className="tabular-nums">
                   {completedStepsCount} / {totalSteps} pasos
@@ -220,14 +223,14 @@ export function HeaderBar({
                 type="button"
                 onClick={onResetWorkshop}
                 title="Reiniciar taller"
-                className="px-2.5 py-1.5 rounded-xl border border-white/[0.08] bg-transparent hover:bg-white/[0.05] text-[11px] font-medium text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+                className="px-2.5 py-1.5 rounded-xl border border-[rgba(142,223,235,0.12)] bg-transparent hover:bg-[#B794F4]/[0.05] text-[11px] font-medium text-[#B5B0C4] hover:text-[#E2DEE6] transition-colors cursor-pointer"
               >
                 Reiniciar taller
               </button>
             </div>
           ) : (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-sky-500/10 border border-sky-500/25 text-xs font-medium text-sky-300">
-              <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#2193E2]/12 border border-[#25CDE0]/25 text-xs font-medium text-[#8EDFEB]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#25CDE0]" />
               Navegación libre
             </span>
           )}

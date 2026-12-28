@@ -61,10 +61,10 @@ export function CopyButton({
   const variantStyles = copied
     ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
     : variant === 'primary'
-      ? 'bg-indigo-600 hover:bg-indigo-500 text-white border-indigo-500/60 shadow-sm'
+      ? 'bg-[#00D1E3] hover:bg-[#25CDE0] text-[#110F1D] border-[#B794F4]/60 shadow-sm'
       : variant === 'ghost'
-        ? 'bg-transparent hover:bg-white/5 text-slate-300 hover:text-white border-white/10'
-        : 'bg-[#161E2E] hover:bg-[#1E293B] text-slate-200 border-white/10';
+        ? 'bg-transparent hover:bg-[#B794F4]/5 text-[#CFCADA] hover:text-[#EDE9E8] border-[rgba(183,148,244,0.18)]'
+        : 'bg-[#1E1B33] hover:bg-[#272245] text-[#E2DEE6] border-[rgba(183,148,244,0.18)]';
 
   return (
     <button

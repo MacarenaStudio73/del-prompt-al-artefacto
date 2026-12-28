@@ -28,15 +28,15 @@ export function StepChecklist({
   const canProceed = mode === 'demo' || allChecked;
 
   return (
-    <section className="mt-8 rounded-2xl border border-white/[0.08] bg-[#111827] p-5 sm:p-6">
+    <section className="mt-8 rounded-2xl border border-[rgba(142,223,235,0.12)] bg-[#181529] p-5 sm:p-6">
       {mode === 'taller' ? (
         <>
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
-              <h3 className="text-sm font-semibold text-slate-100">
+              <h3 className="text-sm font-semibold text-[#EDE9E8]">
                 Chequeo obligatorio del Paso 0{step.id}
               </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-[#B5B0C4] mt-0.5">
                 Marca los {total} puntos completados en tu mesa para desbloquear el siguiente paso.
               </p>
             </div>
@@ -44,7 +44,7 @@ export function StepChecklist({
               className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono border ${
                 allChecked
                   ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
-                  : 'bg-[#161E2E] border-white/[0.08] text-slate-300'
+                  : 'bg-[#1E1B33] border-[rgba(142,223,235,0.12)] text-[#CFCADA]'
               }`}
             >
               {allChecked && <CheckCircle2 className="w-3.5 h-3.5" />}
@@ -62,14 +62,14 @@ export function StepChecklist({
                     onClick={() => onToggleItem(item.id)}
                     className={`w-full flex items-start gap-3 p-3 rounded-xl border text-left transition-colors cursor-pointer ${
                       checked
-                        ? 'bg-emerald-500/[0.07] border-emerald-500/30 text-slate-100'
-                        : 'bg-[#161E2E]/60 border-white/[0.06] hover:border-white/15 text-slate-300'
+                        ? 'bg-emerald-500/[0.07] border-emerald-500/30 text-[#EDE9E8]'
+                        : 'bg-[#1E1B33]/60 border-[rgba(142,223,235,0.10)] hover:border-[rgba(183,148,244,0.24)] text-[#CFCADA]'
                     }`}
                   >
                     {checked ? (
                       <CheckSquare className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                     ) : (
-                      <Square className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
+                      <Square className="w-4 h-4 text-[#8E89A3] shrink-0 mt-0.5" />
                     )}
                     <span className="text-xs sm:text-sm leading-relaxed">{item.label}</span>
                   </button>
@@ -81,25 +81,25 @@ export function StepChecklist({
       ) : (
         <div className="flex items-center justify-between gap-4">
           <div>
-            <h3 className="text-sm font-semibold text-slate-100">
-              Modo Demo activo · Navegación libre para proyección
+            <h3 className="text-sm font-semibold text-[#EDE9E8]">
+              Ejemplo resuelto activo · Exploración libre
             </h3>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Puedes saltar entre cualquiera de los 6 pasos sin bloqueo de checklist durante la demostración de Comercial Sur.
+            <p className="text-xs text-[#B5B0C4] mt-0.5">
+              Recorre cualquiera de los 6 pasos sin restricciones para ver cómo se resuelve un caso completo, probar los prompts y usarlo como referencia para tu mesa.
             </p>
           </div>
         </div>
       )}
 
-      <div className="mt-6 pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-6 pt-5 border-t border-[rgba(142,223,235,0.12)] flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           disabled={isFirst}
           onClick={onPrev}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-xs sm:text-sm font-medium transition-colors ${
             isFirst
-              ? 'border-white/[0.05] text-slate-600 cursor-not-allowed'
-              : 'border-white/10 bg-[#161E2E] hover:bg-[#1E293B] text-slate-200 cursor-pointer'
+              ? 'border-[rgba(142,223,235,0.08)] text-[#6B6685] cursor-not-allowed'
+              : 'border-[rgba(183,148,244,0.18)] bg-[#1E1B33] hover:bg-[#272245] text-[#E2DEE6] cursor-pointer'
           }`}
         >
           <ArrowLeft className="w-4 h-4" />
@@ -113,8 +113,8 @@ export function StepChecklist({
             onClick={onNext}
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-xs sm:text-sm font-medium transition-colors ${
               canProceed
-                ? 'bg-indigo-600 hover:bg-indigo-500 border-indigo-500/60 text-white cursor-pointer shadow-sm'
-                : 'bg-[#161E2E]/60 border-white/[0.06] text-slate-500 cursor-not-allowed'
+                ? 'bg-[#00D1E3] hover:bg-[#25CDE0] border-[#00D1E3]/60 text-[#110F1D] cursor-pointer shadow-sm'
+                : 'bg-[#1E1B33]/60 border-[rgba(142,223,235,0.10)] text-[#8E89A3] cursor-not-allowed'
             }`}
           >
             {!canProceed && <Lock className="w-3.5 h-3.5" />}

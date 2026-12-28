@@ -13,19 +13,19 @@ export function Step3Workspace({ caseTitle }: Step3WorkspaceProps) {
   return (
     <div className="space-y-6">
       {/* Prominent 1-Click Folder Creator Prompt Card */}
-      <div className="rounded-2xl border border-indigo-500/35 bg-[#111827] p-5 sm:p-6">
+      <div className="rounded-2xl border border-[#B794F4]/35 bg-[#181529] p-5 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-indigo-500/15 border border-indigo-500/25 text-[11px] font-mono text-indigo-300">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#B794F4]/15 border border-[#B794F4]/25 text-[11px] font-mono text-[#B794F4]">
               <FolderPlus className="w-3.5 h-3.5" />
               CONFIGURACIÓN EN 1 CLIC
             </div>
-            <h2 className="text-lg font-semibold text-white">
+            <h2 className="text-lg font-semibold text-[#EDE9E8]">
               Crea toda tu estructura .agents/ pegando un solo prompt en Antigravity
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#CFCADA] leading-relaxed">
               Crea una carpeta vacía local, ábrela en Antigravity con{' '}
-              <code className="px-1.5 py-0.5 rounded bg-white/[0.06] text-sky-300 text-xs">
+              <code className="px-1.5 py-0.5 rounded bg-[#B794F4]/[0.06] text-[#8EDFEB] text-xs">
                 File → Open Folder
               </code>{' '}
               y pega este prompt para generar la estructura .agents/ y las plantillas automáticamente.
@@ -41,12 +41,12 @@ export function Step3Workspace({ caseTitle }: Step3WorkspaceProps) {
           />
         </div>
 
-        <div className="mt-4 pt-4 border-t border-white/[0.08] flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400">
+        <div className="mt-4 pt-4 border-t border-[rgba(142,223,235,0.12)] flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#B5B0C4]">
           <span className="inline-flex items-center gap-1.5">
             <Terminal className="w-3.5 h-3.5 text-emerald-400" />
             Prueba de humo sugerida:
           </span>
-          <code className="font-mono text-xs text-slate-200 bg-[#0B0F17] px-2.5 py-1 rounded-lg border border-white/[0.08]">
+          <code className="font-mono text-xs text-[#E2DEE6] bg-[#110F1D] px-2.5 py-1 rounded-lg border border-[rgba(142,223,235,0.12)]">
             ¿Qué archivos ves en esta carpeta?
           </code>
         </div>
@@ -56,10 +56,10 @@ export function Step3Workspace({ caseTitle }: Step3WorkspaceProps) {
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-semibold text-slate-100">
+            <h3 className="text-sm font-semibold text-[#EDE9E8]">
               Explorador de archivos del kit
             </h3>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-[#B5B0C4] mt-0.5">
               Haz clic en cualquier archivo del árbol para inspeccionar su contenido exacto y copiarlo con 1 clic.
             </p>
           </div>

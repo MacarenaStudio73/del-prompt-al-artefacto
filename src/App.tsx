@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { HeaderBar } from './components/HeaderBar';
 import { SidebarStepper } from './components/SidebarStepper';
 import { StepChecklist } from './components/StepChecklist';
-import { TutorDrawer } from './components/TutorDrawer';
+import { FaqDrawer } from './components/FaqDrawer';
 import { Step1Context } from './components/steps/Step1Context';
 import { Step2CaseSelect } from './components/steps/Step2CaseSelect';
 import { Step3Workspace } from './components/steps/Step3Workspace';
@@ -23,7 +23,7 @@ import type {
 const STORAGE_KEY = 'unlearni-sesion4-del-prompt-al-artefacto-v1';
 
 const DEFAULT_STATE: PersistedWorkshopState = {
-  mode: 'demo',
+  mode: 'taller',
   activeStep: 1,
   selectedCaseId: '01-data',
   customCase: {
@@ -41,14 +41,43 @@ const DEFAULT_STATE: PersistedWorkshopState = {
   },
 };
 
+function modeFromUrl(): AppMode | null {
+  try {
+    const value = new URLSearchParams(window.location.search).get('modo');
+    if (value === 'ejemplo') return 'demo';
+    if (value === 'taller') return 'taller';
+  } catch {
+    // Ignore URL parsing errors
+  }
+  return null;
+}
+
+function syncModeToUrl(mode: AppMode) {
+  try {
+    const url = new URL(window.location.href);
+    if (mode === 'demo') {
+      url.searchParams.set('modo', 'ejemplo');
+    } else {
+      url.searchParams.delete('modo');
+    }
+    window.history.replaceState(null, '', url.toString());
+  } catch {
+    // Ignore history errors
+  }
+}
+
 function loadInitialState(): PersistedWorkshopState {
+  // Sin parámetro en la URL, siempre se parte en "Tu mesa (Taller)".
+  // Con ?modo=ejemplo se abre directamente el ejemplo resuelto.
+  const urlMode: AppMode = modeFromUrl() ?? 'taller';
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_STATE;
+    if (!raw) return { ...DEFAULT_STATE, mode: urlMode };
     const parsed = JSON.parse(raw) as Partial<PersistedWorkshopState>;
     return {
       ...DEFAULT_STATE,
       ...parsed,
+      mode: urlMode,
       customCase: { ...DEFAULT_STATE.customCase, ...(parsed.customCase ?? {}) },
       auditLog: { ...DEFAULT_STATE.auditLog, ...(parsed.auditLog ?? {}) },
       checkedSteps: parsed.checkedSteps ?? {},
@@ -57,13 +86,13 @@ function loadInitialState(): PersistedWorkshopState {
         : [],
     };
   } catch {
-    return DEFAULT_STATE;
+    return { ...DEFAULT_STATE, mode: urlMode };
   }
 }
 
 export default function App() {
   const [state, setState] = useState<PersistedWorkshopState>(loadInitialState);
-  const [tutorOpen, setTutorOpen] = useState(false);
+  const [faqOpen, setFaqOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -103,6 +132,7 @@ export default function App() {
   );
 
   const handleModeChange = (nextMode: AppMode) => {
+    syncModeToUrl(nextMode);
     setState((prev) => ({
       ...prev,
       mode: nextMode,
@@ -169,14 +199,14 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0F17] text-slate-100">
+    <div className="min-h-screen flex flex-col bg-[#110F1D] text-[#EDE9E8]">
       <HeaderBar
         mode={state.mode}
         onModeChange={handleModeChange}
         completedStepsCount={completedStepIds.size}
         totalSteps={STEPS.length}
         onResetWorkshop={handleResetWorkshop}
-        onOpenTutor={() => setTutorOpen(true)}
+        onOpenFaq={() => setFaqOpen(true)}
       />
 
       <div className="flex-1 flex flex-col lg:flex-row max-w-[1440px] w-full mx-auto">
@@ -186,30 +216,30 @@ export default function App() {
           highestUnlockedStep={highestUnlockedStep}
           completedStepIds={completedStepIds}
           onSelectStep={handleSelectStep}
-          onOpenTutor={() => setTutorOpen(true)}
+          onOpenFaq={() => setFaqOpen(true)}
         />
 
         <main className="flex-1 min-w-0 px-4 sm:px-8 py-6 sm:py-8 pb-24">
           <div className="max-w-4xl mx-auto">
             {/* Step Header */}
-            <div className="mb-6 pb-5 border-b border-white/[0.08]">
+            <div className="mb-6 pb-5 border-b border-[rgba(142,223,235,0.12)]">
               <div className="flex flex-wrap items-center gap-2 mb-2">
-                <span className="font-mono text-xs font-semibold text-indigo-400">
+                <span className="font-mono text-xs font-semibold text-[#B794F4]">
                   PASO 0{currentStep.id} / 0{STEPS.length}
                 </span>
-                <span className="text-slate-600">·</span>
-                <span className="font-mono text-xs text-slate-400">
+                <span className="text-[#6B6685]">·</span>
+                <span className="font-mono text-xs text-[#B5B0C4]">
                   {currentStep.durationHint} estimados
                 </span>
-                <span className="text-slate-600">·</span>
-                <span className="text-xs text-sky-300 truncate max-w-full">
+                <span className="text-[#6B6685]">·</span>
+                <span className="text-xs text-[#8EDFEB] truncate max-w-full">
                   Caso activo: {caseContext.title}
                 </span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-semibold text-[#EDE9E8] tracking-tight">
                 {currentStep.title}
               </h2>
-              <p className="text-sm text-slate-400 mt-1.5 leading-relaxed">
+              <p className="text-sm text-[#B5B0C4] mt-1.5 leading-relaxed">
                 {currentStep.subtitle}
               </p>
             </div>
@@ -273,14 +303,17 @@ export default function App() {
         </main>
       </div>
 
-      <TutorDrawer
-        open={tutorOpen}
-        onClose={() => setTutorOpen(false)}
-        onOpen={() => setTutorOpen(true)}
-        mode={state.mode}
-        activeStep={currentStep.id}
-        caseTitle={caseContext.title}
-        taskLine={caseContext.taskLine}
+      <footer className="border-t border-[rgba(142,223,235,0.12)] bg-[#110F1D]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-center gap-2 text-xs text-[#B5B0C4]">
+          <span>Contenido del programa AI Engineering ·</span>
+          <img src="./unlearni-wordmark-white.png" alt=".unlearni" className="h-4 w-auto opacity-80" />
+        </div>
+      </footer>
+
+      <FaqDrawer
+        open={faqOpen}
+        onClose={() => setFaqOpen(false)}
+        onOpen={() => setFaqOpen(true)}
       />
     </div>
   );

@@ -1,7 +1,6 @@
 import type { AppMode, ArtifactChoice, AuditLogEntry, CaseId, CustomCaseInput } from './types';
 import { DEMO_CASE, WORKSHOP_CASES } from './cases';
 import { KIT_FILES } from './kitFiles';
-import { STEPS } from './steps';
 
 export function resolveCaseContext(
   mode: AppMode,
@@ -84,31 +83,34 @@ export function buildPrompt2Interviewer(taskLine: string, typicalFailure: string
     typicalFailure.trim() ||
     '<pega aquí las 3 o más fallas que encontraron en la primera respuesta del Prompt 1>';
 
-  return `Quiero convertir una tarea repetitiva de mi equipo en un artefacto reutilizable dentro de esta carpeta.
+  return `/plan /grill-me
+
+Quiero convertir una tarea repetitiva de mi equipo en un artefacto reutilizable dentro de esta carpeta.
 
 Mi tarea: ${taskLine}
 Fallas que encontré en la primera respuesta de la IA:
 ${fallaText}
 
-Actúa como entrevistador. Hazme estas 5 preguntas, UNA POR UNA, y espera mi respuesta antes de pasar a la siguiente:
+Entrevístame con /grill-me: hazme UNA pregunta a la vez, propón tu respuesta recomendada en cada una y espera mi respuesta antes de pasar a la siguiente. Cubre al menos estos puntos:
 1. ¿Cuál es la tarea exacta y quién usa el resultado?
 2. ¿Qué insumo recibe normalmente y qué datos nunca debe usar o mostrar?
 3. ¿Qué pasos sigue hoy una persona experta para hacerla bien?
 4. ¿Cómo se ve un resultado "terminado y correcto"? (formato, secciones, criterios obligatorios)
 5. ¿Qué errores o límites no se pueden aceptar nunca?
 
-Cuando termine de responder las 5:
+Cuando terminemos la entrevista:
 - Recomiéndame qué conviene construir y por qué:
   a) solo una Rule de DoD en .agents/rules/dod.md (cuando lo que falta son criterios y límites que aplican siempre),
   b) solo una Skill en .agents/skills/<nombre-corto-de-la-tarea>/SKILL.md (cuando lo que falta es un procedimiento repetible con pasos y formato de salida),
   c) ambas (cuando faltan criterios permanentes y además un procedimiento).
+- Con /plan, muéstrame un plan revisable de los archivos que vas a crear o modificar antes de tocar nada.
 - Espera mi confirmación.
 - Luego crea los archivos en esas rutas. La Rule debe partir con el frontmatter:
   ---
   trigger: always_on
   ---
   La Skill debe partir con frontmatter YAML con name y description, y tener secciones de entradas, pasos, formato de salida y checklist de verificación.
-- Usa como base las plantillas .agents/rules/dod-plantilla.md y .agents/skills/mi-artefacto/SKILL.md.
+- Usa como base las plantillas @.agents/rules/dod-plantilla.md y @.agents/skills/mi-artefacto/SKILL.md.
 - No incluyas datos reales ni datos personales. Usa solo datos sintéticos.
 - Al final, muéstrame la lista de archivos creados.`;
 }
@@ -142,33 +144,6 @@ Finalmente, escribe un resumen de exactamente 5 líneas para presentar a la sala
 5. Qué aprendimos al leer críticamente la respuesta de la IA:`;
 }
 
-export function buildTutorPrompt(
-  mode: AppMode,
-  stepId: number,
-  caseTitle: string,
-  taskLine: string
-): string {
-  const step = STEPS.find((s) => s.id === stepId) ?? STEPS[0];
-  const modeLabel = mode === 'demo' ? 'Modo Demo (Comercial Sur)' : 'Modo Taller (Mesa práctica)';
-
-  return `Actúa como tutor práctico del taller "Del prompt al artefacto" (Sesión 04 · Unlearni).
-
-Contexto actual de nuestra mesa:
-- Modalidad: ${modeLabel}
-- Paso actual: ${step.title}
-- Caso elegido: ${caseTitle}
-- Tarea objetivo: ${taskLine}
-
-Reglas que debes respetar en tu ayuda:
-- Responde en español chileno claro, directo y sin relleno.
-- Trabajamos 100% con datos sintéticos (nunca pidas datos reales, clientes reales ni credenciales).
-- Recuerda el estándar de capas de datos cuando corresponda: DPO usa _evs y _acc; DPA/DPC usan _dtl y _acc; prohibido consumir _raw o _stg directo.
-- No nos des la solución cerrada de golpe: guíanos con el siguiente paso concreto para destrabarnos en menos de 2 minutos.
-
-Nuestra duda puntual en este paso es:
-<escribe aquí qué te trabó o qué quieres validar>`;
-}
-
 export function buildTableSummary(
   mode: AppMode,
   caseTitle: string,
@@ -189,7 +164,7 @@ export function buildTableSummary(
 
   return `# Resumen de mesa · Sesión 04 · Del prompt al artefacto
 
-- **Modalidad:** ${mode === 'demo' ? 'Demo Docente (Comercial Sur)' : 'Mesa Taller'}
+- **Modalidad:** ${mode === 'demo' ? 'Ejemplo resuelto (Comercial Sur)' : 'Tu mesa (Taller)'}
 - **Caso elegido:** ${caseTitle}
 - **Tarea acotada:** ${taskLine}
 - **Artefacto construido:** ${artifactLabel}

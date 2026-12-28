@@ -3,6 +3,7 @@ import { DECISION_ROWS } from '../../data/steps';
 import { buildPrompt1Baseline, buildPrompt2Interviewer } from '../../data/prompts';
 import type { ArtifactChoice } from '../../data/types';
 import { CopyBlock } from '../CopyBlock';
+import { CommandReferenceCard } from '../CommandReferenceCard';
 
 interface Step4DesignArtifactProps {
   caseTitle: string;
@@ -27,15 +28,15 @@ export function Step4DesignArtifact({
   return (
     <div className="space-y-6">
       {/* Decision Mini-Guide */}
-      <div className="rounded-2xl border border-white/[0.08] bg-[#111827] overflow-hidden">
-        <div className="px-5 py-4 border-b border-white/[0.08] bg-[#161E2E]/60 flex flex-wrap items-center justify-between gap-2">
+      <div className="rounded-2xl border border-[rgba(142,223,235,0.12)] bg-[#181529] overflow-hidden">
+        <div className="px-5 py-4 border-b border-[rgba(142,223,235,0.12)] bg-[#1E1B33]/60 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Layers className="w-4 h-4 text-indigo-400" />
-            <h2 className="text-sm font-semibold text-slate-100">
+            <Layers className="w-4 h-4 text-[#B794F4]" />
+            <h2 className="text-sm font-semibold text-[#EDE9E8]">
               Guía de decisión · ¿Rule (DoD), Skill o Agente propio?
             </h2>
           </div>
-          <span className="text-xs text-slate-400">
+          <span className="text-xs text-[#B5B0C4]">
             Criterios → Rule · Procedimiento → Skill · Ambos → Agente acotado
           </span>
         </div>
@@ -43,24 +44,24 @@ export function Step4DesignArtifact({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-white/[0.08] text-[11px] uppercase tracking-wider text-slate-400 bg-[#0B0F17]/40">
+              <tr className="border-b border-[rgba(142,223,235,0.12)] text-[11px] uppercase tracking-wider text-[#B5B0C4] bg-[#110F1D]/40">
                 <th className="py-3 px-4 font-semibold">Pieza</th>
                 <th className="py-3 px-4 font-semibold">Qué es</th>
                 <th className="py-3 px-4 font-semibold">Cuándo conviene</th>
                 <th className="py-3 px-4 font-semibold">Dónde vive</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.06]">
+            <tbody className="divide-y divide-[rgba(142,223,235,0.10)]">
               {DECISION_ROWS.map((row) => (
-                <tr key={row.pieza} className="hover:bg-white/[0.02]">
-                  <td className="py-3 px-4 font-semibold text-slate-100 whitespace-nowrap">
+                <tr key={row.pieza} className="hover:bg-[#B794F4]/[0.02]">
+                  <td className="py-3 px-4 font-semibold text-[#EDE9E8] whitespace-nowrap">
                     {row.pieza}
                   </td>
-                  <td className="py-3 px-4 text-slate-300 leading-relaxed">{row.queEs}</td>
-                  <td className="py-3 px-4 text-slate-300 leading-relaxed">
+                  <td className="py-3 px-4 text-[#CFCADA] leading-relaxed">{row.queEs}</td>
+                  <td className="py-3 px-4 text-[#CFCADA] leading-relaxed">
                     {row.cuandoConviene}
                   </td>
-                  <td className="py-3 px-4 font-mono text-xs text-sky-300 whitespace-nowrap">
+                  <td className="py-3 px-4 font-mono text-xs text-[#8EDFEB] whitespace-nowrap">
                     {row.dondeVive}
                   </td>
                 </tr>
@@ -70,8 +71,8 @@ export function Step4DesignArtifact({
         </div>
 
         {/* Table's chosen artifact selector */}
-        <div className="px-5 py-4 border-t border-white/[0.08] bg-[#0B0F17]/40 flex flex-wrap items-center justify-between gap-3">
-          <span className="text-xs font-medium text-slate-300">
+        <div className="px-5 py-4 border-t border-[rgba(142,223,235,0.12)] bg-[#110F1D]/40 flex flex-wrap items-center justify-between gap-3">
+          <span className="text-xs font-medium text-[#CFCADA]">
             Decisión de tu mesa para este taller:
           </span>
           <div className="inline-flex flex-wrap gap-2">
@@ -88,8 +89,8 @@ export function Step4DesignArtifact({
                 onClick={() => onSelectArtifactChoice(opt.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                   artifactChoice === opt.id
-                    ? 'bg-indigo-600/25 border-indigo-500/60 text-indigo-200'
-                    : 'bg-[#161E2E] border-white/[0.08] text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#48259E]/40 border-[#B794F4]/60 text-[#CDB6F8]'
+                    : 'bg-[#1E1B33] border-[rgba(142,223,235,0.12)] text-[#B5B0C4] hover:text-[#E2DEE6]'
                 }`}
               >
                 {opt.label}
@@ -100,48 +101,50 @@ export function Step4DesignArtifact({
       </div>
 
       {/* Data Layer Guardrail Reminder (clean obsidian/sky styling, zero loud yellow boxes) */}
-      <div className="rounded-2xl border border-sky-500/25 bg-[#111827] p-5">
+      <div className="rounded-2xl border border-[#25CDE0]/25 bg-[#181529] p-5">
         <div className="flex items-start gap-3">
-          <div className="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center shrink-0 mt-0.5">
-            <Database className="w-4 h-4 text-sky-400" />
+          <div className="w-8 h-8 rounded-lg bg-[#25CDE0]/15 border border-[#25CDE0]/30 flex items-center justify-center shrink-0 mt-0.5">
+            <Database className="w-4 h-4 text-[#25CDE0]" />
           </div>
           <div className="space-y-2 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-sm font-semibold text-slate-100">
+              <h3 className="text-sm font-semibold text-[#EDE9E8]">
                 Recordatorio de gobernanza · Estándar de capas de datos
               </h3>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-sky-500/15 text-sky-300 border border-sky-500/25">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-[#25CDE0]/15 text-[#8EDFEB] border border-[#25CDE0]/25">
                 <ShieldCheck className="w-3 h-3" />
                 Regla DoD obligatoria
               </span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-              <div className="rounded-lg border border-white/[0.06] bg-[#0B0F17]/70 px-3 py-2.5">
-                <span className="font-mono text-sky-300 font-semibold">DPO</span>
-                <p className="text-slate-300 mt-0.5">
-                  Usa capas <code className="text-slate-100">_evs</code> y{' '}
-                  <code className="text-slate-100">_acc</code>.
+              <div className="rounded-lg border border-[rgba(142,223,235,0.10)] bg-[#110F1D]/70 px-3 py-2.5">
+                <span className="font-mono text-[#8EDFEB] font-semibold">DPO</span>
+                <p className="text-[#CFCADA] mt-0.5">
+                  Usa capas <code className="text-[#EDE9E8]">_evs</code> y{' '}
+                  <code className="text-[#EDE9E8]">_acc</code>.
                 </p>
               </div>
-              <div className="rounded-lg border border-white/[0.06] bg-[#0B0F17]/70 px-3 py-2.5">
-                <span className="font-mono text-indigo-300 font-semibold">DPA / DPC</span>
-                <p className="text-slate-300 mt-0.5">
-                  Solo <code className="text-slate-100">_dtl</code> y{' '}
-                  <code className="text-slate-100">_acc</code> (consumo final vía{' '}
-                  <code className="text-slate-100">_acc</code>).
+              <div className="rounded-lg border border-[rgba(142,223,235,0.10)] bg-[#110F1D]/70 px-3 py-2.5">
+                <span className="font-mono text-[#B794F4] font-semibold">DPA / DPC</span>
+                <p className="text-[#CFCADA] mt-0.5">
+                  Solo <code className="text-[#EDE9E8]">_dtl</code> y{' '}
+                  <code className="text-[#EDE9E8]">_acc</code> (consumo final vía{' '}
+                  <code className="text-[#EDE9E8]">_acc</code>).
                 </p>
               </div>
-              <div className="rounded-lg border border-white/[0.06] bg-[#0B0F17]/70 px-3 py-2.5">
+              <div className="rounded-lg border border-[rgba(142,223,235,0.10)] bg-[#110F1D]/70 px-3 py-2.5">
                 <span className="font-mono text-rose-300 font-semibold">Prohibido</span>
-                <p className="text-slate-300 mt-0.5">
-                  Nunca consumir <code className="text-slate-100">_raw</code> ni{' '}
-                  <code className="text-slate-100">_stg</code> directo, ni exponer PII.
+                <p className="text-[#CFCADA] mt-0.5">
+                  Nunca consumir <code className="text-[#EDE9E8]">_raw</code> ni{' '}
+                  <code className="text-[#EDE9E8]">_stg</code> directo, ni exponer PII.
                 </p>
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      <CommandReferenceCard />
 
       {/* Tailored Prompts from PROMPTS-MESAS.md */}
       <div className="space-y-4">
@@ -156,8 +159,8 @@ export function Step4DesignArtifact({
 
         <CopyBlock
           title={`Prompt 2 · Entrevistador de artefacto · ${caseTitle}`}
-          badge="Paso 4B"
-          description="Antigravity te hará 5 preguntas una por una y creará tu Rule (.agents/rules/dod.md) y/o Skill (.agents/skills/.../SKILL.md)."
+          badge="/plan /grill-me"
+          description="Parte con /plan /grill-me: Antigravity te entrevista una pregunta a la vez con una recomendación, propone un plan revisable y recién después crea tu Rule (.agents/rules/dod.md) y/o Skill (.agents/skills/.../SKILL.md). Usa @ menciones para adjuntar las plantillas."
           content={prompt2}
           buttonLabel="Copiar Prompt 2"
           primaryButton

@@ -8,7 +8,7 @@ interface SidebarStepperProps {
   highestUnlockedStep: number;
   completedStepIds: Set<number>;
   onSelectStep: (stepId: number) => void;
-  onOpenTutor: () => void;
+  onOpenFaq: () => void;
 }
 
 export function SidebarStepper({
@@ -17,14 +17,14 @@ export function SidebarStepper({
   highestUnlockedStep,
   completedStepIds,
   onSelectStep,
-  onOpenTutor,
+  onOpenFaq,
 }: SidebarStepperProps) {
   return (
     <>
       {/* Mobile Compact Step Bar */}
       <nav
         aria-label="Pasos del taller"
-        className="lg:hidden border-b border-white/[0.08] bg-[#111827]/70 px-4 py-3"
+        className="lg:hidden border-b border-[rgba(142,223,235,0.12)] bg-[#181529]/70 px-4 py-3"
       >
         <div className="grid grid-cols-6 gap-1.5">
           {STEPS.map((step) => {
@@ -40,12 +40,12 @@ export function SidebarStepper({
                 onClick={() => onSelectStep(step.id)}
                 className={`flex flex-col items-center justify-center py-2 px-1 rounded-lg border text-center transition-colors ${
                   isActive
-                    ? 'bg-indigo-600/20 border-indigo-500/50 text-indigo-200'
+                    ? 'bg-[#48259E]/35 border-[#B794F4]/50 text-[#CDB6F8]'
                     : isCompleted
                       ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-300'
                       : isLocked
-                        ? 'bg-[#0B0F17]/50 border-white/[0.05] text-slate-600 cursor-not-allowed'
-                        : 'bg-[#161E2E]/60 border-white/[0.08] text-slate-300 cursor-pointer'
+                        ? 'bg-[#110F1D]/50 border-[rgba(142,223,235,0.08)] text-[#6B6685] cursor-not-allowed'
+                        : 'bg-[#1E1B33]/60 border-[rgba(142,223,235,0.12)] text-[#CFCADA] cursor-pointer'
                 }`}
               >
                 <span className="font-mono text-xs font-semibold">{step.id}</span>
@@ -59,13 +59,13 @@ export function SidebarStepper({
       </nav>
 
       {/* Desktop Left Sidebar Stepper */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-72 shrink-0 border-r border-white/[0.08] bg-[#0B0F17] px-4 py-6">
+      <aside className="hidden lg:flex lg:flex-col lg:w-72 shrink-0 border-r border-[rgba(142,223,235,0.12)] bg-[#110F1D] px-4 py-6">
         <div className="px-2 mb-4 flex items-center justify-between">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#B5B0C4]">
             Recorrido lineal · 6 pasos
           </span>
-          <span className="text-[11px] font-mono text-slate-500">
-            {mode === 'demo' ? 'DEMO' : 'TALLER'}
+          <span className="text-[11px] font-mono text-[#8E89A3]">
+            {mode === 'demo' ? 'EJEMPLO' : 'TALLER'}
           </span>
         </div>
 
@@ -83,41 +83,41 @@ export function SidebarStepper({
                   onClick={() => onSelectStep(step.id)}
                   className={`w-full text-left flex items-start gap-3 px-3 py-3 rounded-xl border transition-all ${
                     isActive
-                      ? 'bg-[#161E2E] border-indigo-500/45 text-slate-100 shadow-sm'
+                      ? 'bg-[#1E1B33] border-[#B794F4]/45 text-[#EDE9E8] shadow-sm'
                       : isLocked
-                        ? 'bg-transparent border-transparent text-slate-600 cursor-not-allowed'
-                        : 'bg-transparent border-transparent text-slate-300 hover:bg-[#111827] hover:border-white/[0.06] cursor-pointer'
+                        ? 'bg-transparent border-transparent text-[#6B6685] cursor-not-allowed'
+                        : 'bg-transparent border-transparent text-[#CFCADA] hover:bg-[#181529] hover:border-[rgba(142,223,235,0.10)] cursor-pointer'
                   }`}
                 >
                   <div className="mt-0.5 shrink-0">
                     {isCompleted && mode === 'taller' ? (
                       <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                     ) : isLocked ? (
-                      <Lock className="w-4 h-4 text-slate-600" />
+                      <Lock className="w-4 h-4 text-[#6B6685]" />
                     ) : isActive ? (
-                      <div className="w-4 h-4 rounded-full border-2 border-indigo-400 flex items-center justify-center">
-                        <div className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
+                      <div className="w-4 h-4 rounded-full border-2 border-[#B794F4] flex items-center justify-center">
+                        <div className="w-1.5 h-1.5 rounded-full bg-[#B794F4]" />
                       </div>
                     ) : (
-                      <Circle className="w-4 h-4 text-slate-500" />
+                      <Circle className="w-4 h-4 text-[#8E89A3]" />
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className={`text-[11px] font-mono ${
-                          isActive ? 'text-indigo-300' : isLocked ? 'text-slate-600' : 'text-slate-400'
+                          isActive ? 'text-[#B794F4]' : isLocked ? 'text-[#6B6685]' : 'text-[#B5B0C4]'
                         }`}
                       >
                         PASO 0{step.id}
                       </span>
-                      <span className="text-[10px] font-mono text-slate-500">
+                      <span className="text-[10px] font-mono text-[#8E89A3]">
                         {step.durationHint}
                       </span>
                     </div>
                     <p
                       className={`text-sm font-medium mt-0.5 leading-snug ${
-                        isActive ? 'text-white' : isLocked ? 'text-slate-600' : 'text-slate-200'
+                        isActive ? 'text-[#EDE9E8]' : isLocked ? 'text-[#6B6685]' : 'text-[#E2DEE6]'
                       }`}
                     >
                       {step.shortTitle}
@@ -129,20 +129,20 @@ export function SidebarStepper({
           })}
         </ol>
 
-        <div className="mt-6 pt-5 border-t border-white/[0.08]">
+        <div className="mt-6 pt-5 border-t border-[rgba(142,223,235,0.12)]">
           <button
             type="button"
-            onClick={onOpenTutor}
-            className="w-full flex items-center justify-between px-3.5 py-3 rounded-xl border border-white/[0.08] bg-[#111827] hover:bg-[#161E2E] text-left transition-colors cursor-pointer group"
+            onClick={onOpenFaq}
+            className="w-full flex items-center justify-between px-3.5 py-3 rounded-xl border border-[rgba(142,223,235,0.12)] bg-[#181529] hover:bg-[#1E1B33] text-left transition-colors cursor-pointer group"
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <HelpCircle className="w-4 h-4 text-sky-400 shrink-0" />
+              <HelpCircle className="w-4 h-4 text-[#25CDE0] shrink-0" />
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-slate-100">Ayuda rápida y Tutor</p>
-                <p className="text-[11px] text-slate-400 truncate">Destrabe 1-clic sin API keys</p>
+                <p className="text-xs font-semibold text-[#EDE9E8]">Preguntas frecuentes</p>
+                <p className="text-[11px] text-[#B5B0C4] truncate">FAQ y comandos de Antigravity</p>
               </div>
             </div>
-            <span className="text-xs text-slate-500 group-hover:text-sky-400 transition-colors">→</span>
+            <span className="text-xs text-[#8E89A3] group-hover:text-[#25CDE0] transition-colors">→</span>
           </button>
         </div>
       </aside>

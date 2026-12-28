@@ -8,8 +8,8 @@ const FOLDER_ORDER = [
   '.agents/rules',
   '.agents/skills/mi-artefacto',
   'casos-menu',
-  'demo-docente',
-  'demo-docente/respaldo-resuelto',
+  'ejemplo-resuelto',
+  'ejemplo-resuelto/respaldo-resuelto',
 ];
 
 export function FileExplorer() {
@@ -19,8 +19,8 @@ export function FileExplorer() {
     '.agents/rules': true,
     '.agents/skills/mi-artefacto': true,
     'casos-menu': true,
-    'demo-docente': false,
-    'demo-docente/respaldo-resuelto': false,
+    'ejemplo-resuelto': false,
+    'ejemplo-resuelto/respaldo-resuelto': false,
   });
 
   const grouped = useMemo(() => {
@@ -44,20 +44,20 @@ export function FileExplorer() {
   };
 
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-[#111827] overflow-hidden">
+    <div className="rounded-2xl border border-[rgba(142,223,235,0.12)] bg-[#181529] overflow-hidden">
       {/* Window top bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-white/[0.08] bg-[#161E2E]">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[rgba(142,223,235,0.12)] bg-[#1E1B33]">
         <div className="flex items-center gap-2 min-w-0">
           <div className="flex items-center gap-1.5 mr-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-slate-600/80" />
-            <span className="w-2.5 h-2.5 rounded-full bg-slate-600/80" />
-            <span className="w-2.5 h-2.5 rounded-full bg-slate-600/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#6B6685]/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#6B6685]/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#6B6685]/80" />
           </div>
-          <span className="font-mono text-xs text-slate-300 truncate">
+          <span className="font-mono text-xs text-[#CFCADA] truncate">
             sesion4-del-prompt-al-artefacto/
           </span>
         </div>
-        <span className="text-[11px] font-mono text-slate-400">
+        <span className="text-[11px] font-mono text-[#B5B0C4]">
           {KIT_FILES.length} archivos · 100% copiables
         </span>
       </div>
@@ -65,7 +65,7 @@ export function FileExplorer() {
       {/* Explorer Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[420px]">
         {/* Left Tree */}
-        <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-white/[0.08] bg-[#0B0F17]/50 p-3 space-y-1 max-h-[320px] lg:max-h-[540px] overflow-y-auto">
+        <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[rgba(142,223,235,0.12)] bg-[#110F1D]/50 p-3 space-y-1 max-h-[320px] lg:max-h-[540px] overflow-y-auto">
           {FOLDER_ORDER.map((folder) => {
             const files = grouped.get(folder) ?? [];
             const isOpen = !!openFolders[folder];
@@ -74,23 +74,23 @@ export function FileExplorer() {
                 <button
                   type="button"
                   onClick={() => toggleFolder(folder)}
-                  className="w-full flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs font-mono text-slate-300 hover:bg-white/[0.05] cursor-pointer transition-colors"
+                  className="w-full flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs font-mono text-[#CFCADA] hover:bg-[#B794F4]/[0.05] cursor-pointer transition-colors"
                 >
                   {isOpen ? (
-                    <ChevronDown className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                    <ChevronDown className="w-3.5 h-3.5 text-[#8E89A3] shrink-0" />
                   ) : (
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[#8E89A3] shrink-0" />
                   )}
                   {isOpen ? (
-                    <FolderOpen className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                    <FolderOpen className="w-3.5 h-3.5 text-[#25CDE0] shrink-0" />
                   ) : (
-                    <Folder className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                    <Folder className="w-3.5 h-3.5 text-[#B5B0C4] shrink-0" />
                   )}
                   <span className="truncate">{folder === 'raíz' ? '/' : folder}</span>
                 </button>
 
                 {isOpen && (
-                  <div className="ml-4 mt-0.5 space-y-0.5 border-l border-white/[0.06] pl-2">
+                  <div className="ml-4 mt-0.5 space-y-0.5 border-l border-[rgba(142,223,235,0.10)] pl-2">
                     {files.map((file) => {
                       const active = file.id === selectedFile.id;
                       return (
@@ -100,8 +100,8 @@ export function FileExplorer() {
                           onClick={() => setSelectedId(file.id)}
                           className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-left transition-colors cursor-pointer ${
                             active
-                              ? 'bg-indigo-500/20 text-indigo-200 border border-indigo-500/35'
-                              : 'text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] border border-transparent'
+                              ? 'bg-[#B794F4]/20 text-[#CDB6F8] border border-[#B794F4]/35'
+                              : 'text-[#B5B0C4] hover:text-[#E2DEE6] hover:bg-[#B794F4]/[0.04] border border-transparent'
                           }`}
                         >
                           <span className="flex items-center gap-2 min-w-0">
@@ -120,20 +120,20 @@ export function FileExplorer() {
 
         {/* Right File Viewer */}
         <div className="lg:col-span-8 flex flex-col min-w-0">
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-white/[0.08] bg-[#161E2E]/50">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-[rgba(142,223,235,0.12)] bg-[#1E1B33]/50">
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono text-xs sm:text-sm font-medium text-slate-100 break-all">
+                <span className="font-mono text-xs sm:text-sm font-medium text-[#EDE9E8] break-all">
                   {selectedFile.path}
                 </span>
-                <span className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-sky-500/15 text-sky-300 border border-sky-500/25">
+                <span className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-[#25CDE0]/15 text-[#8EDFEB] border border-[#25CDE0]/25">
                   {selectedFile.badge}
                 </span>
-                <span className="text-[11px] font-mono text-slate-500">
+                <span className="text-[11px] font-mono text-[#8E89A3]">
                   {lineCount} líneas
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-1">{selectedFile.summary}</p>
+              <p className="text-xs text-[#B5B0C4] mt-1">{selectedFile.summary}</p>
             </div>
             <CopyButton
               text={selectedFile.content}
@@ -142,8 +142,8 @@ export function FileExplorer() {
             />
           </div>
 
-          <div className="flex-1 overflow-auto p-4 bg-[#0B0F17]/80 max-h-[460px]">
-            <pre className="font-mono text-xs leading-relaxed text-slate-300 whitespace-pre-wrap break-words">
+          <div className="flex-1 overflow-auto p-4 bg-[#110F1D]/80 max-h-[460px]">
+            <pre className="font-mono text-xs leading-relaxed text-[#CFCADA] whitespace-pre-wrap break-words">
               {selectedFile.content}
             </pre>
           </div>

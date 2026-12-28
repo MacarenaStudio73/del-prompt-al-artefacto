@@ -32,15 +32,15 @@ export function Step6Comparison({
   return (
     <div className="space-y-6">
       {/* Antigravity vs Claude Code Comparison Table */}
-      <div className="rounded-2xl border border-white/[0.08] bg-[#111827] overflow-hidden">
-        <div className="px-5 py-4 border-b border-white/[0.08] bg-[#161E2E]/60 flex flex-wrap items-center justify-between gap-2">
+      <div className="rounded-2xl border border-[rgba(142,223,235,0.12)] bg-[#181529] overflow-hidden">
+        <div className="px-5 py-4 border-b border-[rgba(142,223,235,0.12)] bg-[#1E1B33]/60 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Compass className="w-4 h-4 text-sky-400" />
-            <h2 className="text-sm sm:text-base font-semibold text-slate-100">
+            <Compass className="w-4 h-4 text-[#25CDE0]" />
+            <h2 className="text-sm sm:text-base font-semibold text-[#EDE9E8]">
               Criterio de herramientas · Antigravity vs. Claude Code
             </h2>
           </div>
-          <span className="text-xs text-slate-400">
+          <span className="text-xs text-[#B5B0C4]">
             La elección depende de la tarea y el perfil del equipo
           </span>
         </div>
@@ -48,12 +48,12 @@ export function Step6Comparison({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs sm:text-sm min-w-[640px]">
             <thead>
-              <tr className="border-b border-white/[0.08] text-[11px] uppercase tracking-wider text-slate-400 bg-[#0B0F17]/40">
+              <tr className="border-b border-[rgba(142,223,235,0.12)] text-[11px] uppercase tracking-wider text-[#B5B0C4] bg-[#110F1D]/40">
                 <th className="py-3 px-4 font-semibold w-36">Criterio</th>
-                <th className="py-3 px-4 font-semibold text-indigo-300">
+                <th className="py-3 px-4 font-semibold text-[#B794F4]">
                   Antigravity (App / VS Code)
                 </th>
-                <th className="py-3 px-4 font-semibold text-sky-300">
+                <th className="py-3 px-4 font-semibold text-[#8EDFEB]">
                   Claude Code · App
                 </th>
                 <th className="py-3 px-4 font-semibold text-emerald-300">
@@ -61,19 +61,19 @@ export function Step6Comparison({
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.06]">
+            <tbody className="divide-y divide-[rgba(142,223,235,0.10)]">
               {TOOL_COMPARISON_ROWS.map((row) => (
-                <tr key={row.criterio} className="hover:bg-white/[0.02]">
-                  <td className="py-3 px-4 font-semibold text-slate-100 align-top">
+                <tr key={row.criterio} className="hover:bg-[#B794F4]/[0.02]">
+                  <td className="py-3 px-4 font-semibold text-[#EDE9E8] align-top">
                     {row.criterio}
                   </td>
-                  <td className="py-3 px-4 text-slate-300 leading-relaxed align-top">
+                  <td className="py-3 px-4 text-[#CFCADA] leading-relaxed align-top">
                     {row.antigravity}
                   </td>
-                  <td className="py-3 px-4 text-slate-300 leading-relaxed align-top">
+                  <td className="py-3 px-4 text-[#CFCADA] leading-relaxed align-top">
                     {row.claudeApp}
                   </td>
-                  <td className="py-3 px-4 text-slate-300 leading-relaxed align-top">
+                  <td className="py-3 px-4 text-[#CFCADA] leading-relaxed align-top">
                     {row.claudeCli}
                   </td>
                 </tr>
@@ -82,21 +82,21 @@ export function Step6Comparison({
           </table>
         </div>
 
-        <div className="px-5 py-3.5 border-t border-white/[0.08] bg-[#0B0F17]/40 text-xs text-slate-400">
+        <div className="px-5 py-3.5 border-t border-[rgba(142,223,235,0.12)] bg-[#110F1D]/40 text-xs text-[#B5B0C4]">
           Las tres opciones trabajan con instrucciones, reglas y contexto del proyecto. Lo portátil es el criterio y los archivos Markdown de tu carpeta.
         </div>
       </div>
 
       {/* 2-Minute Table Presentation Guide */}
-      <div className="rounded-2xl border border-white/[0.08] bg-[#111827] p-5 sm:p-6">
+      <div className="rounded-2xl border border-[rgba(142,223,235,0.12)] bg-[#181529] p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-2">
-            <Presentation className="w-4 h-4 text-indigo-400" />
-            <h3 className="text-sm font-semibold text-slate-100">
+            <Presentation className="w-4 h-4 text-[#B794F4]" />
+            <h3 className="text-sm font-semibold text-[#EDE9E8]">
               Guía de presentación de mesa · 2 minutos
             </h3>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
+          <span className="inline-flex items-center gap-1.5 text-xs text-[#B5B0C4]">
             <Share2 className="w-3.5 h-3.5 text-emerald-400" />
             Directo al grano · Mostrar antes y después
           </span>
@@ -106,13 +106,13 @@ export function Step6Comparison({
           {PRESENTATION_POINTS.map((pt) => (
             <div
               key={pt.num}
-              className="rounded-xl border border-white/[0.06] bg-[#161E2E]/60 p-3.5 space-y-1.5"
+              className="rounded-xl border border-[rgba(142,223,235,0.10)] bg-[#1E1B33]/60 p-3.5 space-y-1.5"
             >
-              <span className="font-mono text-[11px] text-indigo-300 font-semibold">
+              <span className="font-mono text-[11px] text-[#B794F4] font-semibold">
                 {pt.num}
               </span>
-              <h4 className="text-xs font-semibold text-slate-100">{pt.title}</h4>
-              <p className="text-[11px] text-slate-400 leading-relaxed">{pt.desc}</p>
+              <h4 className="text-xs font-semibold text-[#EDE9E8]">{pt.title}</h4>
+              <p className="text-[11px] text-[#B5B0C4] leading-relaxed">{pt.desc}</p>
             </div>
           ))}
         </div>
