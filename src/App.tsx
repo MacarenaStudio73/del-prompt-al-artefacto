@@ -127,9 +127,16 @@ export default function App() {
 
   const currentStep = STEPS.find((s) => s.id === state.activeStep) ?? STEPS[0];
   const caseContext = useMemo(
-    () => resolveCaseContext(state.mode, state.selectedCaseId, state.customCase),
+    () =>
+      resolveCaseContext(state.mode, state.selectedCaseId, state.customCase),
     [state.mode, state.selectedCaseId, state.customCase]
   );
+
+  // La falla típica escrita en "Caso propio" solo aplica cuando ese caso está activo.
+  const prompt2TypicalFailure =
+    state.mode !== 'demo' && state.selectedCaseId === 'caso-propio'
+      ? state.customCase.fallaTipica
+      : '';
 
   const handleModeChange = (nextMode: AppMode) => {
     syncModeToUrl(nextMode);
@@ -224,7 +231,7 @@ export default function App() {
             {/* Step Header */}
             <div className="mb-6 pb-5 border-b border-[rgba(142,223,235,0.12)]">
               <div className="flex flex-wrap items-center gap-2 mb-2">
-                <span className="font-mono text-xs font-semibold text-[#B794F4]">
+                <span className="font-mono text-xs font-semibold text-[#FF299C]">
                   PASO 0{currentStep.id} / 0{STEPS.length}
                 </span>
                 <span className="text-[#6B6685]">·</span>
@@ -263,7 +270,9 @@ export default function App() {
                 caseTitle={caseContext.title}
                 taskLine={caseContext.taskLine}
                 inputBlock={caseContext.inputBlock}
-                typicalFailure={state.customCase.fallaTipica}
+                typicalFailure={prompt2TypicalFailure}
+                caseObjective={caseContext.objective}
+                caseSourcePath={caseContext.sourcePath}
                 artifactChoice={state.artifactChoice}
                 onSelectArtifactChoice={handleSelectArtifactChoice}
               />

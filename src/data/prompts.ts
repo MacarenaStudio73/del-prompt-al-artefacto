@@ -6,12 +6,20 @@ export function resolveCaseContext(
   mode: AppMode,
   selectedCaseId: Exclude<CaseId, 'demo-comercial-sur'>,
   customCase: CustomCaseInput
-): { title: string; taskLine: string; inputBlock: string } {
+): {
+  title: string;
+  taskLine: string;
+  inputBlock: string;
+  objective: string;
+  sourcePath: string;
+} {
   if (mode === 'demo') {
     return {
       title: DEMO_CASE.title,
       taskLine: 'Generar el reporte operativo semanal de Comercial Sur (más vendidos y bajo stock mínimo)',
       inputBlock: DEMO_CASE.fullContent,
+      objective: DEMO_CASE.shortDesc,
+      sourcePath: DEMO_CASE.sourcePath,
     };
   }
 
@@ -26,6 +34,8 @@ export function resolveCaseContext(
     return {
       title: 'Caso propio de la mesa',
       taskLine: tarea,
+      objective: tarea,
+      sourcePath: '',
       inputBlock: falla
         ? `Insumo sintético:
 ${insumo}
@@ -41,6 +51,8 @@ ${falla}`
     title: `${found.code} · ${found.title}`,
     taskLine: found.title,
     inputBlock: found.fullContent,
+    objective: found.shortDesc,
+    sourcePath: found.sourcePath,
   };
 }
 
@@ -56,14 +68,14 @@ Crea dentro de esta carpeta raíz la siguiente estructura de directorios y archi
 3. bitacora-mesa.md (archivo vacío con el título "# Bitácora de mesa · ${caseTitle}" y las secciones: "## Antes · primera respuesta", "## Fallas detectadas", "## Después · primera corrida del artefacto" y "## Versión corregida y aprendizajes")
 
 Usa exactamente este contenido para .agents/rules/dod-plantilla.md:
-\`\`\`markdown
+\`\`\`\`markdown
 ${dodTemplate}
-\`\`\`
+\`\`\`\`
 
 Usa exactamente este contenido para .agents/skills/mi-artefacto/SKILL.md:
-\`\`\`markdown
+\`\`\`\`markdown
 ${skillTemplate}
-\`\`\`
+\`\`\`\`
 
 Al terminar, muéstrame el árbol de archivos creados para confirmar que todo quedó listo.`;
 }
@@ -78,14 +90,27 @@ ${inputBlock}
 Entrégame el resultado.`;
 }
 
-export function buildPrompt2Interviewer(taskLine: string, typicalFailure: string): string {
+export function buildPrompt2Interviewer(
+  taskLine: string,
+  typicalFailure: string,
+  caseTitle: string,
+  caseObjective: string,
+  caseSourcePath: string
+): string {
   const fallaText =
     typicalFailure.trim() ||
     '<pega aquí las 3 o más fallas que encontraron en la primera respuesta del Prompt 1>';
 
+  const sourceLine = caseSourcePath
+    ? `Insumo sintético del caso: ${caseSourcePath} (si no está en esta carpeta, usa el insumo que pegamos en el Prompt 1).`
+    : 'Insumo sintético del caso: el que pegamos en el Prompt 1 (caso propio de la mesa, sin datos reales).';
+
   return `/plan /grill-me
 
 Quiero convertir una tarea repetitiva de mi equipo en un artefacto reutilizable dentro de esta carpeta.
+
+Caso activo: ${caseTitle}. Objetivo: ${caseObjective}
+${sourceLine}
 
 Mi tarea: ${taskLine}
 Fallas que encontré en la primera respuesta de la IA:
@@ -158,9 +183,26 @@ export function buildTableSummary(
         ? 'Skill (.agents/skills/<tarea>/SKILL.md)'
         : 'Rule (DoD) + Skill (.agents/)';
 
-  const falla = auditLog.fallaDetectada.trim() || '(pendiente de completar en Paso 5)';
-  const correccion = auditLog.correccionAplicada.trim() || '(pendiente de completar en Paso 5)';
-  const ajuste = auditLog.ajusteArtefacto.trim() || '(pendiente de completar en Paso 5)';
+  // En el ejemplo resuelto, si la mesa no escribió sus hallazgos, mostramos los del caso Comercial Sur.
+  const isExample = mode === 'demo';
+  const fallback = (solved: string) =>
+    isExample ? solved : '(pendiente de completar en Paso 5)';
+
+  const falla =
+    auditLog.fallaDetectada.trim() ||
+    fallback(
+      'El prompt suelto siguió la solicitud al pie de la letra: consultó comercial_sur_ventas_raw e incluyó rut_cliente y correo_cliente, y no definió período, grano ni qué significa "más vendidos" o "sin stock".'
+    );
+  const correccion =
+    auditLog.correccionAplicada.trim() ||
+    fallback(
+      'La segunda corrida usó solo comercial_sur_ventas_acc y comercial_sur_inventario_acc, rechazó _raw y los datos personales avisándolo en los supuestos, y declaró período y grano (tienda y producto).'
+    );
+  const ajuste =
+    auditLog.ajusteArtefacto.trim() ||
+    fallback(
+      'La Rule .agents/rules/dod.md y la Skill reporte-operativo definen "más vendidos" por unidades_vendidas y "sin stock" como stock_unidades < stock_minimo, prohíben _raw/_stg y datos personales, y exigen documentar los supuestos.'
+    );
 
   return `# Resumen de mesa · Sesión 04 · Del prompt al artefacto
 

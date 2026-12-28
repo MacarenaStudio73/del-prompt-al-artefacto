@@ -13,10 +13,10 @@ export function Step3Workspace({ caseTitle }: Step3WorkspaceProps) {
   return (
     <div className="space-y-6">
       {/* Prominent 1-Click Folder Creator Prompt Card */}
-      <div className="rounded-2xl border border-[#B794F4]/35 bg-[#181529] p-5 sm:p-6">
+      <div className="rounded-2xl border border-[#FF299C]/35 bg-[#181529] p-5 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#B794F4]/15 border border-[#B794F4]/25 text-[11px] font-mono text-[#B794F4]">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#FF299C]/12 border border-[#FF299C]/35 text-[11px] font-mono text-[#FF7CC2]">
               <FolderPlus className="w-3.5 h-3.5" />
               CONFIGURACIÓN EN 1 CLIC
             </div>

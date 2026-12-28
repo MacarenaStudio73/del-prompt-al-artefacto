@@ -72,7 +72,7 @@ export function HeaderBar({
 
   return (
     <header className="sticky top-0 z-30 border-b border-[rgba(142,223,235,0.12)] bg-[#110F1D]/92 backdrop-blur-md">
-      <div className="h-[2px] w-full bg-gradient-to-r from-[#110F1D] via-[#48259E] to-[#8EDFEB]" aria-hidden="true" />
+      <div className="h-[3px] w-full bg-gradient-to-r from-[#FF299C] via-[#7C3AED] to-[#00D1E3]" aria-hidden="true" />
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         {/* Brand + Mode Switcher */}
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -118,7 +118,7 @@ export function HeaderBar({
               onClick={() => onModeChange('taller')}
               className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 mode === 'taller'
-                  ? 'bg-[#00D1E3] text-[#110F1D] shadow-sm'
+                  ? 'bg-[#FF299C] text-white font-semibold shadow-[0_0_16px_rgba(255,41,156,0.30)]'
                   : 'text-[#B5B0C4] hover:text-[#E2DEE6]'
               }`}
             >
@@ -131,7 +131,7 @@ export function HeaderBar({
               onClick={() => onModeChange('demo')}
               className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 mode === 'demo'
-                  ? 'bg-[#00D1E3] text-[#110F1D] shadow-sm'
+                  ? 'bg-[#FF299C] text-white font-semibold shadow-[0_0_16px_rgba(255,41,156,0.30)]'
                   : 'text-[#B5B0C4] hover:text-[#E2DEE6]'
               }`}
             >

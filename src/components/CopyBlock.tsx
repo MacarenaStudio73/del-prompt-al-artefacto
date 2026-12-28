@@ -28,7 +28,7 @@ export function CopyBlock({
             <Terminal className="w-3.5 h-3.5 text-[#25CDE0] shrink-0" />
             <h4 className="text-sm font-semibold text-[#EDE9E8] truncate">{title}</h4>
             {badge && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#B794F4]/15 text-[#B794F4] border border-[#B794F4]/25">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#FF299C]/12 text-[#FF7CC2] border border-[#FF299C]/35">
                 {badge}
               </span>
             )}

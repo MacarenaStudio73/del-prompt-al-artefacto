@@ -61,7 +61,7 @@ export function CopyButton({
   const variantStyles = copied
     ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
     : variant === 'primary'
-      ? 'bg-[#00D1E3] hover:bg-[#25CDE0] text-[#110F1D] border-[#B794F4]/60 shadow-sm'
+      ? 'bg-[#FF299C] hover:bg-[#E01E87] text-white border-[#FF299C] shadow-[0_0_20px_rgba(255,41,156,0.28)]'
       : variant === 'ghost'
         ? 'bg-transparent hover:bg-[#B794F4]/5 text-[#CFCADA] hover:text-[#EDE9E8] border-[rgba(183,148,244,0.18)]'
         : 'bg-[#1E1B33] hover:bg-[#272245] text-[#E2DEE6] border-[rgba(183,148,244,0.18)]';
@@ -70,7 +70,7 @@ export function CopyButton({
     <button
       type="button"
       onClick={handleCopy}
-      className={`inline-flex items-center justify-center rounded-lg border font-medium transition-colors duration-150 cursor-pointer shrink-0 ${sizeStyles} ${variantStyles} ${className}`}
+      className={`inline-flex items-center justify-center rounded-lg border font-semibold transition-colors duration-150 cursor-pointer shrink-0 ${sizeStyles} ${variantStyles} ${className}`}
     >
       {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
       <span>{copied ? copiedLabel : label}</span>

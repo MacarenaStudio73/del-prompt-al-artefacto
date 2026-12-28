@@ -40,7 +40,7 @@ export function SidebarStepper({
                 onClick={() => onSelectStep(step.id)}
                 className={`flex flex-col items-center justify-center py-2 px-1 rounded-lg border text-center transition-colors ${
                   isActive
-                    ? 'bg-[#48259E]/35 border-[#B794F4]/50 text-[#CDB6F8]'
+                    ? 'bg-[#FF299C]/15 border-[#FF299C] text-[#FF7CC2] shadow-[0_0_14px_rgba(255,41,156,0.22)]'
                     : isCompleted
                       ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-300'
                       : isLocked
@@ -83,7 +83,7 @@ export function SidebarStepper({
                   onClick={() => onSelectStep(step.id)}
                   className={`w-full text-left flex items-start gap-3 px-3 py-3 rounded-xl border transition-all ${
                     isActive
-                      ? 'bg-[#1E1B33] border-[#B794F4]/45 text-[#EDE9E8] shadow-sm'
+                      ? 'bg-[#1E1B33] border-[#FF299C]/70 text-[#EDE9E8] shadow-[0_0_18px_rgba(255,41,156,0.16)]'
                       : isLocked
                         ? 'bg-transparent border-transparent text-[#6B6685] cursor-not-allowed'
                         : 'bg-transparent border-transparent text-[#CFCADA] hover:bg-[#181529] hover:border-[rgba(142,223,235,0.10)] cursor-pointer'
@@ -95,8 +95,8 @@ export function SidebarStepper({
                     ) : isLocked ? (
                       <Lock className="w-4 h-4 text-[#6B6685]" />
                     ) : isActive ? (
-                      <div className="w-4 h-4 rounded-full border-2 border-[#B794F4] flex items-center justify-center">
-                        <div className="w-1.5 h-1.5 rounded-full bg-[#B794F4]" />
+                      <div className="w-4 h-4 rounded-full border-2 border-[#FF299C] flex items-center justify-center">
+                        <div className="w-1.5 h-1.5 rounded-full bg-[#FF299C]" />
                       </div>
                     ) : (
                       <Circle className="w-4 h-4 text-[#8E89A3]" />
@@ -106,7 +106,7 @@ export function SidebarStepper({
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className={`text-[11px] font-mono ${
-                          isActive ? 'text-[#B794F4]' : isLocked ? 'text-[#6B6685]' : 'text-[#B5B0C4]'
+                          isActive ? 'text-[#FF299C]' : isLocked ? 'text-[#6B6685]' : 'text-[#B5B0C4]'
                         }`}
                       >
                         PASO 0{step.id}

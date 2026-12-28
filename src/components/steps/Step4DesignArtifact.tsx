@@ -10,6 +10,8 @@ interface Step4DesignArtifactProps {
   taskLine: string;
   inputBlock: string;
   typicalFailure: string;
+  caseObjective: string;
+  caseSourcePath: string;
   artifactChoice: ArtifactChoice;
   onSelectArtifactChoice: (choice: ArtifactChoice) => void;
 }
@@ -19,11 +21,13 @@ export function Step4DesignArtifact({
   taskLine,
   inputBlock,
   typicalFailure,
+  caseObjective,
+  caseSourcePath,
   artifactChoice,
   onSelectArtifactChoice,
 }: Step4DesignArtifactProps) {
   const prompt1 = buildPrompt1Baseline(taskLine, inputBlock);
-  const prompt2 = buildPrompt2Interviewer(taskLine, typicalFailure);
+  const prompt2 = buildPrompt2Interviewer(taskLine, typicalFailure, caseTitle, caseObjective, caseSourcePath);
 
   return (
     <div className="space-y-6">

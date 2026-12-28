@@ -113,7 +113,7 @@ export function StepChecklist({
             onClick={onNext}
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-xs sm:text-sm font-medium transition-colors ${
               canProceed
-                ? 'bg-[#00D1E3] hover:bg-[#25CDE0] border-[#00D1E3]/60 text-[#110F1D] cursor-pointer shadow-sm'
+                ? 'bg-[#FF299C] hover:bg-[#E01E87] border-[#FF299C] text-white font-semibold cursor-pointer shadow-[0_0_20px_rgba(255,41,156,0.28)]'
                 : 'bg-[#1E1B33]/60 border-[rgba(142,223,235,0.10)] text-[#8E89A3] cursor-not-allowed'
             }`}
           >
